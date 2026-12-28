@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="af-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A1322">
+
+<link rel="icon" href="assets/images/favicon.ico">
+
+
+<title>Astrofest 2027 schedule (preview)</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Astrofest 2027 schedule (preview)">
+<meta property="og:description" content="Scroll through three days of talks, competitions and observing under the real sky over IISc.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ajinkyagahukar10.github.io/astrofest-preview/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta name="description" content="Astrofest 2027, the astronomy festival of IISc Bengaluru. Talks, competitions, telescope observation and more, 15 to 17 January 2027." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Orbitron:wght@500;700;900&display=swap">
+
+<link rel="stylesheet" href="assets/css/astrofest.css">
+
+
+<script>document.documentElement.classList.add('af-js');</script>
+</head>
+
+<body class="af-page"
+      data-af-base="./"
+      data-af-sky="assets/data/astrofest-sky.json">
+
+<a class="af-skip" href="#schedule" data-af-open>Skip to the full schedule</a>
+
+<header class="af-bar" data-af-behind>
+  <a class="af-bar__home" href="index.html" aria-label="Astrae home">
+    <img src="assets/images/logo.png" alt="" width="44" height="43">
+    <span>ASTRAE</span>
+  </a>
+  <nav class="af-bar__days" aria-label="Festival days">
+    <a href="#day-1" data-af-day="1">Day 1</a>
+    <a href="#day-2" data-af-day="2">Day 2</a>
+    <a href="#day-3" data-af-day="3">Day 3</a>
+  </nav>
+  <a class="af-button" href="#schedule" data-af-open>Full schedule</a>
+</header>
+
+<main>
+  <div class="af-track" id="af-track" data-af-behind>
+    <div class="af-stage">
+      <canvas class="af-sky" id="af-sky" aria-hidden="true"></canvas>
+
+      <div class="af-ui" id="af-ui">
+        <section class="af-hero" id="af-hero">
+          <h1 class="af-hero__title"><span>ASTROFEST</span> <span class="af-hero__year">2027</span></h1>
+          <p class="af-hero__dates">15 to 17 January, IISc Bengaluru</p>
+          <p class="af-hero__count" id="af-countdown" aria-live="off"></p>
+          <p class="af-hero__hint"><span>Scroll to travel to the fest</span></p>
+        </section>
+
+        <div class="af-clock" id="af-clock" aria-live="off">
+          <div class="af-clock__time" id="af-clock-time"></div>
+          <div class="af-clock__below">
+            <p class="af-clock__date" id="af-clock-date"></p>
+            <p class="af-clock__sky"><span class="af-clock__live" id="af-clock-live">Live sky over IISc</span> <span id="af-clock-sky"></span></p>
+          </div>
+        </div>
+
+        <div class="af-cards" id="af-cards"></div>
+
+        <section class="af-end" id="af-end">
+          <h2 class="af-end__title">See you under the stars</h2>
+          <p class="af-end__text">You are back at the sky over IISc as it is right now. Every event is in the full schedule.</p>
+          <p class="af-end__actions">
+            <a class="af-button" href="#schedule" data-af-open>Full schedule</a>
+          </p>
+          <p><a class="af-link" href="index.html">Back to the Astrae site</a></p>
+        </section>
+
+        <nav class="af-rail" id="af-rail" aria-label="Events on the timeline"></nav>
+      </div>
+    </div>
+  </div>
+
+  <section class="af-schedule" id="schedule" aria-labelledby="af-schedule-title">
+    <div class="af-schedule__inner">
+      <header class="af-schedule__head">
+        <div>
+          <h2 class="af-schedule__title" id="af-schedule-title" tabindex="-1">Full schedule</h2>
+          <p class="af-schedule__sub">15 to 17 January 2027, IISc Bengaluru. All times are IST.
+            <span class="af-needs-js">Pick an event to travel to its moment in the sky.</span></p>
+        </div>
+      </header>
+
+      <div class="af-filters af-needs-js" id="af-filters">
+        <div class="af-filters__group af-filters__group--kinds" role="group" aria-label="Filter by category">
+          <button type="button" class="af-chip" data-af-category="all" aria-pressed="true">All</button>
+          <button type="button" class="af-chip" data-af-category="talk" aria-pressed="false"><span class="af-cat af-cat--talk"></span>Talks</button>
+          <button type="button" class="af-chip" data-af-category="competition" aria-pressed="false"><span class="af-cat af-cat--competition"></span>Competitions</button>
+          <button type="button" class="af-chip" data-af-category="observation" aria-pressed="false"><span class="af-cat af-cat--observation"></span>Observation</button>
+          <button type="button" class="af-chip" data-af-category="other" aria-pressed="false"><span class="af-cat af-cat--other"></span>Fun and more</button>
+        </div>
+        <div class="af-filters__group af-filters__group--days" role="group" aria-label="Filter by day">
+          <button type="button" class="af-chip" data-af-filter-day="1" aria-pressed="false">Day 1</button>
+          <button type="button" class="af-chip" data-af-filter-day="2" aria-pressed="false">Day 2</button>
+          <button type="button" class="af-chip" data-af-filter-day="3" aria-pressed="false">Day 3</button>
+        </div>
+        <button class="af-button af-button--quiet af-button--small af-filters__close" type="button" data-af-close>Close</button>
+      </div>
+      <p class="af-filters__count af-needs-js" id="af-count" role="status"></p>
+
+      
+      <section class="af-day" data-af-day-group="1" aria-labelledby="day-1">
+        <div class="af-day__head">
+          <h3 class="af-day__title" id="day-1">Day 1 <span>Friday, 15 January</span></h3>
+        </div>
+        <ul class="af-day__list">
+          <li class="af-row" id="opening-ceremony" data-af-event="opening-ceremony" data-af-day-number="1" data-af-categories="other">
+            <p class="af-row__time"><b>2:00 <small>PM</small></b> <span>to 3:00 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#opening-ceremony" data-af-go="opening-ceremony">Opening Ceremony</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--other">Fun and more</span></p>
+              <p class="af-row__text">Welcome address.</p>
+              <dl class="af-row__facts">
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"></p>
+          </li>
+          <li class="af-row" id="general-quiz" data-af-event="general-quiz" data-af-day-number="1" data-af-categories="competition">
+            <p class="af-row__time"><b>3:00 <small>PM</small></b> <span>to 5:00 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#general-quiz" data-af-go="general-quiz">General Quiz Competition</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--competition">Competition</span></p>
+              <p class="af-row__text">An astronomy and space quiz in two rounds.</p>
+              <dl class="af-row__facts">
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="cosmino" data-af-event="cosmino" data-af-day-number="1" data-af-categories="observation">
+            <p class="af-row__time"><b>6:00 <small>PM</small></b> <span>to 8:00 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#cosmino" data-af-go="cosmino">Cosmino Event</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--observation">Observation</span></p>
+              <p class="af-row__text">A live demo of Cosmino, a platform that lets anyone watch the sky online through high-quality telescopes.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, online and offline</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="telescope-teaching" data-af-event="telescope-teaching" data-af-day-number="1" data-af-categories="observation">
+            <p class="af-row__time"><b>9:00 <small>PM</small></b> <span>to 9:45 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#telescope-teaching" data-af-go="telescope-teaching">Telescope Teaching Session</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--observation">Observation</span></p>
+              <p class="af-row__text">A hands-on introduction to telescopes: parts, setup, alignment and handling.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, offline</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="astro-exam-round-1" data-af-event="astro-exam-round-1" data-af-day-number="1" data-af-categories="competition observation">
+            <p class="af-row__time"><b>9:00 <small>PM</small></b> <span>to 11:30 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#astro-exam-round-1" data-af-go="astro-exam-round-1">Astro Exam (Deco): Round 1</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--competition">Competition</span><span class="af-cat af-cat--observation">Observation</span></p>
+              <p class="af-row__text">The shortlisted teams take on an observational task, using a telescope hands-on.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>4 shortlisted teams of up to 3. Round 0 is online on Unstop and open to all.</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="public-observation" data-af-event="public-observation" data-af-day-number="1" data-af-categories="observation">
+            <p class="af-row__time"><b>9:45 <small>PM</small></b> <span>to 11:30 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#public-observation" data-af-go="public-observation">Public Observation</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--observation">Observation</span></p>
+              <p class="af-row__text">Open sky viewing through telescopes for everyone attending.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, offline</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="general-observation" data-af-event="general-observation" data-af-day-number="1" data-af-categories="observation">
+            <p class="af-row__time"><b>11:30 <small>PM</small></b> <span>onwards</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#general-observation" data-af-go="general-observation">General Observation</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--observation">Observation</span></p>
+              <p class="af-row__text">Free, relaxed stargazing and telescope viewing. Come and go as you please.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, offline (may change to IISc only)</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"></p>
+          </li>
+        </ul>
+      </section>
+      <section class="af-day" data-af-day-group="2" aria-labelledby="day-2">
+        <div class="af-day__head">
+          <h3 class="af-day__title" id="day-2">Day 2 <span>Saturday, 16 January</span></h3>
+        </div>
+        <ul class="af-day__list">
+          <li class="af-row" id="talk-1" data-af-event="talk-1" data-af-day-number="2" data-af-categories="talk">
+            <p class="af-row__time"><b>10:00 <small>AM</small></b> <span>to 11:30 AM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#talk-1" data-af-go="talk-1">Talk 1: Prof. Kartick Sarkar</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--talk">Talk</span></p>
+              <p class="af-row__text">An invited talk on a frontier topic in astrophysics, followed by Q&amp;A. Title to be announced.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, offline</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="treasure-hunt" data-af-event="treasure-hunt" data-af-day-number="2" data-af-categories="competition">
+            <p class="af-row__time"><b>11:30 <small>AM</small></b> <span>to 1:00 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#treasure-hunt" data-af-go="treasure-hunt">Treasure Hunt</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--competition">Competition</span></p>
+              <p class="af-row__text">A campus-wide team hunt through astronomy-themed clues, puzzles and riddles to the final prize.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>IISc students and staff only</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="talk-2" data-af-event="talk-2" data-af-day-number="2" data-af-categories="talk">
+            <p class="af-row__time"><b>2:00 <small>PM</small></b> <span>to 3:30 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#talk-2" data-af-go="talk-2">Talk 2: Prof. P. Ajith</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--talk">Talk</span></p>
+              <p class="af-row__text">An invited talk followed by Q&amp;A. Title to be announced.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, offline</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="solar-observation" data-af-event="solar-observation" data-af-day-number="2" data-af-categories="observation">
+            <p class="af-row__time"><b>3:30 <small>PM</small></b> <span>to 5:00 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#solar-observation" data-af-go="solar-observation">Solar Observation and Astrophotography Exhibition</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--observation">Observation</span></p>
+              <p class="af-row__text">Safe, filtered telescope viewing of the Sun, with sunspots, solar features and fun activities.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, offline</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="image-processing" data-af-event="image-processing" data-af-day-number="2" data-af-categories="competition">
+            <p class="af-row__time"><b>5:00 <small>PM</small></b> <span>deadline</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#image-processing" data-af-go="image-processing">Image Processing Contest: submissions close</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--competition">Competition</span></p>
+              <p class="af-row__text">Deadline for processed images. The data is released at the end of the opening ceremony on Day 1.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, online</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="astro-exam-rounds-2-3" data-af-event="astro-exam-rounds-2-3" data-af-day-number="2" data-af-categories="competition">
+            <p class="af-row__time"><b>5:30 <small>PM</small></b> <span>to 9:00 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#astro-exam-rounds-2-3" data-af-go="astro-exam-rounds-2-3">Astro Exam (Deco): Rounds 2 and 3</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--competition">Competition</span></p>
+              <p class="af-row__text">Round 2 is a coding task: astronomical data analysis with minimal AI tools. Round 3 is a rapid-fire contest between the finalists.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>4 shortlisted teams of up to 3</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"></p>
+          </li>
+          <li class="af-row" id="messier-marathon" data-af-event="messier-marathon" data-af-day-number="2" data-af-categories="competition observation">
+            <p class="af-row__time"><b>9:00 <small>PM</small></b> <span>onwards</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#messier-marathon" data-af-go="messier-marathon">Messier Marathon</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--competition">Competition</span><span class="af-cat af-cat--observation">Observation</span></p>
+              <p class="af-row__text">Teams hunt down as many Messier objects as they can. Each participant gets 20 minutes to align the telescope and find their targets.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>About 60 participants, in teams of up to 3</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="af-day" data-af-day-group="3" aria-labelledby="day-3">
+        <div class="af-day__head">
+          <h3 class="af-day__title" id="day-3">Day 3 <span>Sunday, 17 January</span></h3>
+        </div>
+        <ul class="af-day__list">
+          <li class="af-row" id="talk-3" data-af-event="talk-3" data-af-day-number="3" data-af-categories="talk">
+            <p class="af-row__time"><b>10:00 <small>AM</small></b> <span>to 1:00 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#talk-3" data-af-go="talk-3">Talk 3: Prof. Satyaprakash</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--talk">Talk</span></p>
+              <p class="af-row__text">An invited talk followed by Q&amp;A. Title to be announced.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, offline</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="talk-4" data-af-event="talk-4" data-af-day-number="3" data-af-categories="talk">
+            <p class="af-row__time"><b>2:00 <small>PM</small></b> <span>to 3:30 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#talk-4" data-af-go="talk-4">Talk 4: Prof. Dibyendu Nandi</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--talk">Talk</span></p>
+              <p class="af-row__text">An invited talk followed by Q&amp;A. Title to be announced.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to all, offline</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+          <li class="af-row" id="closing-ceremony" data-af-event="closing-ceremony" data-af-day-number="3" data-af-categories="other">
+            <p class="af-row__time"><b>3:30 <small>PM</small></b> <span>to 5:00 PM</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#closing-ceremony" data-af-go="closing-ceremony">Closing Ceremony and Prize Distribution</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--other">Fun and more</span></p>
+              <p class="af-row__text">Results and prizes for the General Quiz, Astro Exam, Treasure Hunt and Messier Marathon, followed by closing remarks.</p>
+              <dl class="af-row__facts">
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"></p>
+          </li>
+          <li class="af-row" id="game-night" data-af-event="game-night" data-af-day-number="3" data-af-categories="other">
+            <p class="af-row__time"><b>8:00 <small>PM</small></b> <span>onwards</span></p>
+            <div class="af-row__body">
+              <h4 class="af-row__title"><a href="#game-night" data-af-go="game-night">Game Night and Movie Screening</a></h4>
+              <p class="af-row__cats"><span class="af-cat af-cat--other">Fun and more</span></p>
+              <p class="af-row__text">A relaxed final evening of board, card and online games, followed by a movie.</p>
+              <dl class="af-row__facts">
+                <div><dt>Who</dt><dd>Open to IISc, offline</dd></div>
+                <div><dt>Where</dt><dd>Venue to be announced</dd></div>
+              </dl>
+            </div>
+            <p class="af-row__action"><span class="af-row__soon">Registration opens soon</span></p>
+          </li>
+        </ul>
+      </section>
+
+      <div class="af-empty" id="af-empty" hidden>
+        <p>No events match these filters.</p>
+        <button type="button" class="af-button af-button--quiet" id="af-clear">Show all events</button>
+      </div>
+
+      <p class="af-schedule__foot af-no-js"><a class="af-link" href="index.html">Back to the Astrae site</a></p>
+    </div>
+  </section>
+</main>
+
+
+<script id="af-data" type="application/json">{"settings":{"banner_enabled":true,"schedule_pdf":"","opening":"2027-01-15T14:00:00+05:30","timeline_start":"2027-01-15T05:45:00+05:30","timeline_end":"2027-01-17T23:30:00+05:30"},"events":[{"id":"opening-ceremony","title":"Opening Ceremony","categories":["other"],"start":"2027-01-15T14:00:00+05:30","end":"2027-01-15T15:00:00+05:30","description":"Welcome address.","eligibility":"","venue":"","poster":"","register":false,"register_url":""},{"id":"general-quiz","title":"General Quiz Competition","categories":["competition"],"start":"2027-01-15T15:00:00+05:30","end":"2027-01-15T17:00:00+05:30","description":"An astronomy and space quiz in two rounds.","eligibility":"","venue":"","poster":"","register":true,"register_url":""},{"id":"cosmino","title":"Cosmino Event","categories":["observation"],"start":"2027-01-15T18:00:00+05:30","end":"2027-01-15T20:00:00+05:30","description":"A live demo of Cosmino, a platform that lets anyone watch the sky online through high-quality telescopes.","eligibility":"Open to all, online and offline","venue":"","poster":"","register":true,"register_url":""},{"id":"telescope-teaching","title":"Telescope Teaching Session","categories":["observation"],"start":"2027-01-15T21:00:00+05:30","end":"2027-01-15T21:45:00+05:30","description":"A hands-on introduction to telescopes: parts, setup, alignment and handling.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"astro-exam-round-1","title":"Astro Exam (Deco): Round 1","categories":["competition","observation"],"start":"2027-01-15T21:00:00+05:30","end":"2027-01-15T23:30:00+05:30","description":"The shortlisted teams take on an observational task, using a telescope hands-on.","eligibility":"4 shortlisted teams of up to 3. Round 0 is online on Unstop and open to all.","venue":"","poster":"","register":true,"register_url":""},{"id":"public-observation","title":"Public Observation","categories":["observation"],"start":"2027-01-15T21:45:00+05:30","end":"2027-01-15T23:30:00+05:30","description":"Open sky viewing through telescopes for everyone attending.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"general-observation","title":"General Observation","categories":["observation"],"start":"2027-01-15T23:30:00+05:30","end":"2027-01-16T01:30:00+05:30","end_label":"onwards","description":"Free, relaxed stargazing and telescope viewing. Come and go as you please.","eligibility":"Open to all, offline (may change to IISc only)","venue":"","poster":"","register":false,"register_url":""},{"id":"talk-1","title":"Talk 1: Prof. Kartick Sarkar","categories":["talk"],"start":"2027-01-16T10:00:00+05:30","end":"2027-01-16T11:30:00+05:30","description":"An invited talk on a frontier topic in astrophysics, followed by Q&A. Title to be announced.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"treasure-hunt","title":"Treasure Hunt","categories":["competition"],"start":"2027-01-16T11:30:00+05:30","end":"2027-01-16T13:00:00+05:30","description":"A campus-wide team hunt through astronomy-themed clues, puzzles and riddles to the final prize.","eligibility":"IISc students and staff only","venue":"","poster":"","register":true,"register_url":""},{"id":"talk-2","title":"Talk 2: Prof. P. Ajith","categories":["talk"],"start":"2027-01-16T14:00:00+05:30","end":"2027-01-16T15:30:00+05:30","description":"An invited talk followed by Q&A. Title to be announced.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"solar-observation","title":"Solar Observation and Astrophotography Exhibition","categories":["observation"],"start":"2027-01-16T15:30:00+05:30","end":"2027-01-16T17:00:00+05:30","description":"Safe, filtered telescope viewing of the Sun, with sunspots, solar features and fun activities.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"image-processing","title":"Image Processing Contest: submissions close","categories":["competition"],"start":"2027-01-16T17:00:00+05:30","end":"2027-01-16T17:30:00+05:30","end_label":"deadline","description":"Deadline for processed images. The data is released at the end of the opening ceremony on Day 1.","eligibility":"Open to all, online","venue":"","poster":"","register":true,"register_url":""},{"id":"astro-exam-rounds-2-3","title":"Astro Exam (Deco): Rounds 2 and 3","categories":["competition"],"start":"2027-01-16T17:30:00+05:30","end":"2027-01-16T21:00:00+05:30","description":"Round 2 is a coding task: astronomical data analysis with minimal AI tools. Round 3 is a rapid-fire contest between the finalists.","eligibility":"4 shortlisted teams of up to 3","venue":"","poster":"","register":false,"register_url":""},{"id":"messier-marathon","title":"Messier Marathon","categories":["competition","observation"],"start":"2027-01-16T21:00:00+05:30","end":"2027-01-16T23:59:00+05:30","end_label":"onwards","description":"Teams hunt down as many Messier objects as they can. Each participant gets 20 minutes to align the telescope and find their targets.","eligibility":"About 60 participants, in teams of up to 3","venue":"","poster":"","register":true,"register_url":""},{"id":"talk-3","title":"Talk 3: Prof. Satyaprakash","categories":["talk"],"start":"2027-01-17T10:00:00+05:30","end":"2027-01-17T13:00:00+05:30","description":"An invited talk followed by Q&A. Title to be announced.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"talk-4","title":"Talk 4: Prof. Dibyendu Nandi","categories":["talk"],"start":"2027-01-17T14:00:00+05:30","end":"2027-01-17T15:30:00+05:30","description":"An invited talk followed by Q&A. Title to be announced.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"closing-ceremony","title":"Closing Ceremony and Prize Distribution","categories":["other"],"start":"2027-01-17T15:30:00+05:30","end":"2027-01-17T17:00:00+05:30","description":"Results and prizes for the General Quiz, Astro Exam, Treasure Hunt and Messier Marathon, followed by closing remarks.","eligibility":"","venue":"","poster":"","register":false,"register_url":""},{"id":"game-night","title":"Game Night and Movie Screening","categories":["other"],"start":"2027-01-17T20:00:00+05:30","end":"2027-01-17T23:00:00+05:30","end_label":"onwards","description":"A relaxed final evening of board, card and online games, followed by a movie.","eligibility":"Open to IISc, offline","venue":"","poster":"","register":true,"register_url":""}]}</script>
+<script defer src="assets/js/vendor/astronomy.browser.min.js"></script>
+<script defer src="assets/js/astrofest/sky.js"></script>
+<script defer src="assets/js/astrofest/timeline.js"></script>
+<script defer src="assets/js/astrofest/schedule.js"></script>
+<script defer src="assets/js/astrofest/main.js"
+        onerror="document.documentElement.classList.remove('af-js')"></script>
+</body>
+</html>

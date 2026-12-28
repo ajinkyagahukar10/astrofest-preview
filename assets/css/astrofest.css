@@ -1,0 +1,2374 @@
+/*
+  Astrofest: styles for the /astrofest/ page and the home page banner.
+  Every class starts with "af-". The banner section at the end is also loaded on the home page,
+  so page-wide rules must stay behind .af-html or .af-page.
+
+  Colour rules: text is white or amber on navy. Teal and pink are too dark on navy for text,
+  so they are only used for lines, dots and shapes.
+*/
+
+:root {
+  --af-pink: #C85878;
+  --af-amber: #EDB268;
+  --af-navy: #1B2F4A;
+  --af-teal: #2B6D70;
+  --af-green: #5D9B83;
+  --af-brown: #C18F6B;
+  --af-white: #FFFFFF;
+  --af-night: #0A1322;
+  --af-night-2: #0F1C31;
+  --af-night-3: #12213A;
+  --af-line: rgba(255, 255, 255, .18);
+  --af-soft: rgba(255, 255, 255, .82);
+  --af-display: "Orbitron", "Trebuchet MS", sans-serif;
+  --af-text: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ==========================================================================
+   Page basics
+   ========================================================================== */
+
+.af-html {
+  background: var(--af-night);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.af-page {
+  margin: 0;
+  background: var(--af-night);
+  color: var(--af-white);
+  font: 400 1rem/1.5 var(--af-text);
+}
+
+.af-page *,
+.af-page *::before,
+.af-page *::after {
+  box-sizing: border-box;
+}
+
+.af-page p,
+.af-page h1,
+.af-page h2,
+.af-page h3,
+.af-page h4,
+.af-page dl,
+.af-page dd,
+.af-page ul,
+.af-page ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.af-page [hidden] {
+  display: none !important;
+}
+
+.af-page a {
+  color: inherit;
+}
+
+.af-page :focus-visible {
+  outline: 3px solid var(--af-amber);
+  outline-offset: 3px;
+}
+
+.af-page h2:focus,
+.af-card:focus {
+  outline: none;
+}
+
+.af-card:focus-visible {
+  outline: 2px solid var(--af-amber);
+  outline-offset: 4px;
+}
+
+.af-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.af-skip {
+  position: fixed;
+  z-index: 40;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: var(--af-amber);
+  color: var(--af-navy) !important;
+  font-weight: 600;
+  border-radius: 6px;
+  transform: translateY(-200%);
+}
+
+.af-skip:focus {
+  transform: none;
+}
+
+/* Buttons and links */
+
+.af-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--af-amber);
+  border-radius: 6px;
+  background: var(--af-amber);
+  color: var(--af-navy) !important;
+  font: 600 1rem/1.2 var(--af-text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+
+.af-button:hover {
+  background: #F5C78B;
+  border-color: #F5C78B;
+}
+
+.af-button--quiet {
+  background: rgba(15, 28, 49, .55);
+  border-color: rgba(255, 255, 255, .5);
+  color: var(--af-white) !important;
+}
+
+.af-button--quiet:hover {
+  background: var(--af-navy);
+  border-color: var(--af-white);
+}
+
+.af-button--small {
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.af-button:disabled {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .3);
+  color: var(--af-soft) !important;
+  font-weight: 400;
+  cursor: default;
+}
+
+.af-link {
+  text-decoration: underline;
+  text-decoration-color: var(--af-amber);
+  text-underline-offset: .3em;
+}
+
+.af-link:hover {
+  color: var(--af-amber);
+}
+
+/* Category tags: the shape carries the colour, the words stay white. */
+
+.af-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 14px;
+  color: var(--af-soft);
+}
+
+.af-cat::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--af-cat, var(--af-white));
+  box-shadow: 0 0 0 1.5px var(--af-white); /* teal alone is hard to see on navy */
+}
+
+.af-cat--talk { --af-cat: var(--af-teal); }
+.af-cat--competition { --af-cat: var(--af-pink); }
+.af-cat--observation { --af-cat: var(--af-amber); }
+.af-cat--other { --af-cat: var(--af-green); }
+
+/* ==========================================================================
+   Without JavaScript: the page is the schedule
+   ========================================================================== */
+
+.af-html:not(.af-js) .af-track,
+.af-html:not(.af-js) .af-needs-js,
+.af-js .af-no-js {
+  display: none;
+}
+
+/* ==========================================================================
+   Top bar
+   ========================================================================== */
+
+.af-bar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 72px;
+  padding: 0 28px;
+}
+
+.af-js .af-bar {
+  position: fixed;
+  inset: 0 0 auto;
+}
+
+.af-js .af-bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -28px;
+  background: linear-gradient(rgba(10, 19, 34, .72), rgba(10, 19, 34, .4) 55%, rgba(10, 19, 34, 0));
+  pointer-events: none;
+}
+
+.af-bar__home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font: 700 1.05rem/1 var(--af-display);
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+
+.af-bar__home img {
+  display: block;
+  width: 44px;
+  height: 43px;
+}
+
+.af-bar__days {
+  display: flex;
+  gap: 4px;
+}
+
+.af-bar__days a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.af-bar__days a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 7px;
+  height: 2px;
+  background: var(--af-amber);
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+
+.af-bar__days a:hover::after,
+.af-bar__days a[aria-current]::after {
+  transform: none;
+}
+
+/* ==========================================================================
+   Pinned stage
+   ========================================================================== */
+
+.af-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--af-night);
+}
+
+/* The page fades in from the colour the home page warp ends on. */
+.af-js .af-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--af-night);
+  pointer-events: none;
+  opacity: 0;
+  animation: af-arrive .7s ease-out;
+}
+
+@keyframes af-arrive {
+  from { opacity: 1; }
+}
+
+.af-sky {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Interface layer. It uses the small viewport height, so nothing hides behind a phone's address bar.
+   --dock runs from 0 (clock large and centred) to 1 (clock small, at the top). main.js sets it. */
+.af-ui {
+  --dock: 1;
+  --time: min(11vw, 18vh, 176px);
+  --dock-scale: .44;
+  --dock-top: 92px;
+  --below: 5.25rem; /* height of the date and sky lines under the docked clock, plus a gap */
+  --ui-h: 100vh;
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--ui-h);
+}
+
+@supports (height: 100svh) {
+  .af-ui {
+    --ui-h: 100svh;
+    --time: min(11vw, 18svh, 176px);
+  }
+}
+
+/* Clock */
+
+.af-clock {
+  --mid: calc(var(--ui-h) * .435); /* just low enough for the midday Sun to stand above the digits */
+  position: absolute;
+  top: 0;
+  left: 50%;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate3d(-50%, calc(var(--mid) + (var(--dock-top) - var(--mid)) * var(--dock)), 0);
+}
+
+/* Soft navy shadow, so the clock stays readable over an amber sunset or a bright midday. */
+.af-clock::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(var(--time) * (.8 - .42 * var(--dock)));
+  width: calc(var(--time) * (7.6 - 3 * var(--dock)));
+  height: calc(var(--time) * (2.5 - .7 * var(--dock)));
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(10, 19, 34, .4), rgba(10, 19, 34, .3) 35%, rgba(10, 19, 34, .1) 72%, rgba(10, 19, 34, 0));
+}
+
+.af-clock__time {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  height: var(--time);
+  font: 700 var(--time)/1 var(--af-display);
+  text-shadow: 0 0 .22em rgba(10, 19, 34, .5);
+  transform: scale(calc(1 - (1 - var(--dock-scale)) * var(--dock)));
+  transform-origin: 50% 0;
+}
+
+.af-cell {
+  display: inline-block;
+  width: .81em;
+  text-align: center;
+}
+
+.af-cell--colon {
+  width: .36em;
+}
+
+.af-clock__ampm {
+  width: 2.2em;
+  margin-left: .3em;
+  font-size: .36em;
+  font-weight: 500;
+  text-align: left;
+}
+
+.af-clock__below {
+  margin-top: 14px;
+  text-shadow: 0 0 10px rgba(10, 19, 34, .85), 0 1px 2px rgba(10, 19, 34, .6);
+  transform: translate3d(0, calc(var(--time) * (var(--dock-scale) - 1) * var(--dock) - 6px * var(--dock)), 0);
+}
+
+.af-page .af-clock__below > p {
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.af-clock__date {
+  font-size: clamp(1.0625rem, .9rem + .7vw, 1.5rem);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.af-clock__sky {
+  margin-top: 2px !important;
+  font-size: 1rem;
+  color: var(--af-white);
+}
+
+.af-clock__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+  padding: 1px 12px 2px;
+  border-radius: 14px;
+  background: rgba(10, 19, 34, .62); /* small amber words need more than the clock's shade */
+  color: var(--af-amber);
+  font-weight: 600;
+}
+
+.af-clock__live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Opening screen */
+
+.af-hero,
+.af-end {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 150px 24px 96px;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(10, 19, 34, .85), 0 1px 2px rgba(10, 19, 34, .6);
+}
+
+.af-hero {
+  transform: translate3d(0, calc(var(--lift, 0) * -60px), 0);
+}
+
+.af-hero::before,
+.af-end::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 36% 6% 10%; /* around the small text, below the midday Sun */
+  background: radial-gradient(closest-side, rgba(10, 19, 34, .66), rgba(10, 19, 34, .56) 45%, rgba(10, 19, 34, .2) 78%, rgba(10, 19, 34, 0));
+}
+
+.af-hero__title,
+.af-end__title {
+  text-shadow: 0 0 22px rgba(10, 19, 34, .55);
+}
+
+.af-hero__title {
+  font: 900 min(6.9vw, 14vh, 124px)/1.05 var(--af-display); /* fits between the two sides of the horizon */
+  letter-spacing: .015em;
+}
+
+.af-hero__year {
+  color: var(--af-amber);
+  font-weight: 500;
+}
+
+.af-hero__dates {
+  margin-top: .7em !important;
+  font-size: clamp(1.125rem, .8rem + 1.1vw, 1.75rem);
+  font-weight: 600;
+}
+
+.af-hero__count {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 26px;
+  margin-top: 40px !important;
+  font-size: 1.125rem;
+}
+
+.af-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.af-count b {
+  min-width: 1.85em;
+  font: 700 1.75rem/1.2 var(--af-display);
+  text-align: right;
+}
+
+.af-count small {
+  min-width: 4.3em;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.af-hero__until {
+  flex-basis: 100%;
+}
+
+.af-hero__hint {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  font-size: 1rem;
+}
+
+.af-hero__hint span::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 26px;
+  margin: 8px auto 0;
+  background: linear-gradient(var(--af-amber), rgba(237, 178, 104, 0));
+  transform-origin: 50% 0;
+  animation: af-hint 2.4s ease-in-out infinite;
+}
+
+@keyframes af-hint {
+  0% { transform: scaleY(0); }
+  55%, 100% { transform: none; }
+  100% { opacity: 0; }
+}
+
+/* Ending */
+
+.af-end {
+  gap: 20px;
+  isolation: isolate; /* keeps the shade behind the text but in front of the sky */
+}
+
+.af-end__title {
+  font: 700 clamp(1.75rem, 1rem + 3.2vw, 3.75rem)/1.15 var(--af-display);
+  text-wrap: balance;
+}
+
+.af-end__text {
+  max-width: 34em;
+  text-wrap: balance;
+  font-size: 1.125rem;
+}
+
+.af-end__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px !important;
+  text-shadow: none;
+}
+
+/* Event cards */
+
+/* Starts right below the docked clock, whatever size the clock has. */
+.af-cards {
+  position: absolute;
+  top: calc(var(--dock-top) + var(--time) * var(--dock-scale) + var(--below));
+  left: 72px;
+  right: 72px;
+  bottom: 24px;
+  pointer-events: none;
+}
+
+.af-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  max-width: 580px;
+  margin-left: -290px;
+  background: rgba(27, 47, 74, .87);
+  border: 1px solid var(--af-line);
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(10, 19, 34, .35);
+  visibility: hidden;
+  will-change: transform, opacity, filter;
+}
+
+/* Only matters with a very large text size in the browser: at normal sizes every card fits. */
+@media (min-width: 761px) {
+  .af-card {
+    max-height: 100%;
+    overflow-y: auto;
+  }
+}
+
+.af-card.is-on {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.af-card[data-lanes="2"] {
+  max-width: 480px;
+  margin-left: -492px;
+}
+
+.af-card[data-lanes="2"][data-lane="1"] {
+  margin-left: 12px;
+}
+
+.af-card__body {
+  padding: 22px 26px 24px;
+}
+
+.af-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+
+.af-card__time {
+  color: var(--af-amber);
+  font-weight: 600;
+}
+
+.af-card__cats .af-cat:last-child,
+.af-row__cats .af-cat:last-child {
+  margin-right: 0;
+}
+
+.af-card__title {
+  margin-top: 10px !important;
+  font: 700 1.5rem/1.25 var(--af-display);
+  text-wrap: balance;
+}
+
+.af-card[data-lanes="2"] .af-card__title {
+  font-size: 1.25rem;
+}
+
+.af-card__text,
+.af-row__text {
+  text-wrap: pretty; /* no lonely last word */
+}
+
+.af-card__text {
+  margin-top: 10px !important;
+}
+
+.af-card__facts {
+  margin-top: 14px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--af-line);
+}
+
+.af-card__facts div {
+  display: grid;
+  grid-template-columns: 4.2em 1fr;
+}
+
+.af-card__facts dt {
+  color: var(--af-soft);
+}
+
+.af-card__register {
+  margin-top: 16px;
+}
+
+/* A poster sits beside the text on wide screens. */
+.af-card--poster {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  max-width: 800px;
+  margin-left: -400px;
+  overflow: hidden;
+}
+
+.af-card--poster .af-card__poster {
+  width: 100%;
+  height: 100%;
+  max-height: 440px;
+  object-fit: cover;
+}
+
+.af-card--poster[data-lanes="2"] {
+  grid-template-columns: 132px 1fr;
+}
+
+/* Time rail */
+
+.af-rail {
+  position: absolute;
+  top: 128px;
+  bottom: 96px;
+  right: 22px;
+  width: 24px;
+}
+
+.af-rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(255, 255, 255, .5);
+  box-shadow: 0 0 6px rgba(10, 19, 34, .6);
+}
+
+.af-rail__day {
+  position: absolute;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: var(--af-white);
+  color: var(--af-navy);
+  font: 700 .75rem/22px var(--af-display);
+  text-align: center;
+}
+
+.af-rail__item {
+  position: absolute;
+  left: 50%;
+}
+
+.af-rail__item[data-lane="1"] {
+  margin-left: -15px;
+}
+
+.af-rail__item[data-lane="2"] {
+  margin-left: -30px;
+}
+
+.af-rail__dot {
+  position: absolute;
+  top: -9px;
+  left: -12px;
+  width: 24px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.af-rail__dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border: 1.5px solid var(--af-white);
+  border-radius: 50%;
+  background: var(--af-cat, var(--af-green));
+  transition: transform .2s;
+}
+
+.af-rail__dot--talk { --af-cat: var(--af-teal); }
+.af-rail__dot--competition { --af-cat: var(--af-pink); }
+.af-rail__dot--observation { --af-cat: var(--af-amber); }
+.af-rail__dot--other { --af-cat: var(--af-green); }
+
+.af-rail__dot:hover::before,
+.af-rail__dot:focus-visible::before,
+.af-rail__dot.is-on::before {
+  transform: scale(1.45);
+}
+
+.af-rail__tip {
+  position: absolute;
+  top: 50%;
+  right: 30px;
+  padding: 7px 12px;
+  background: var(--af-navy);
+  border: 1px solid var(--af-line);
+  border-radius: 6px;
+  color: var(--af-white);
+  font: 400 1rem/1.35 var(--af-text);
+  white-space: nowrap;
+  transform: translateY(-50%);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .15s;
+  pointer-events: none;
+}
+
+.af-rail__dot:hover,
+.af-rail__dot:focus-visible {
+  z-index: 3;
+}
+
+.af-rail__dot:hover .af-rail__tip,
+.af-rail__dot:focus-visible .af-rail__tip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.af-rail__now {
+  position: absolute;
+  left: 50%;
+  width: 38px;
+  height: 3px;
+  margin: -1.5px 0 0 -19px; /* behind the day numbers and dots, but wider than both */
+  border-radius: 2px;
+  background: var(--af-amber);
+  box-shadow: 0 0 0 1.5px rgba(10, 19, 34, .7);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Full schedule
+   ========================================================================== */
+
+.af-schedule {
+  background: var(--af-night-2);
+}
+
+/* An overlay on the sky, which stands still behind it. */
+.af-js .af-schedule {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden scroll;
+  overscroll-behavior: contain;
+  background: linear-gradient(rgba(10, 19, 34, .72), rgba(10, 19, 34, .93) 420px);
+  animation: af-open .22s ease-out;
+}
+
+.af-schedule-open {
+  overflow: hidden; /* the page behind keeps its place, but not a second scrollbar */
+}
+
+.af-just-closed .af-bar,
+.af-just-closed .af-track {
+  pointer-events: none;
+}
+
+.af-schedule-open .af-ui,
+.af-schedule-open .af-bar {
+  opacity: 0;
+}
+
+@keyframes af-open {
+  from { opacity: 0; }
+}
+
+/* One pixel taller than the overlay, so it always scrolls itself and never the page behind it. */
+.af-schedule__inner {
+  max-width: 1136px;
+  min-height: calc(100% + 1px);
+  margin: 0 auto;
+  padding: 52px 28px 96px;
+}
+
+.af-schedule__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.af-schedule__title {
+  font: 700 clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem)/1.15 var(--af-display);
+}
+
+.af-schedule__sub {
+  margin-top: 10px !important;
+  font-size: 1.125rem;
+}
+
+/* Filters: stay in reach at the top, together with Close. */
+
+.af-filters {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 14px 0;
+}
+
+/* A marker that main.js puts above the filters, see there. */
+.af-filters__top {
+  height: 18px;
+}
+
+.af-filters::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  /* A background as wide as the window, which does not make the list scroll sideways. */
+  border-image: linear-gradient(#0C1728 calc(100% - 1px), #3A4558 0) fill 0 / 0 / 0 50vw;
+  opacity: 0;
+  transition: opacity .15s;
+  pointer-events: none;
+}
+
+.af-filters.is-stuck::before {
+  opacity: 1;
+}
+
+.af-filters__group {
+  display: flex;
+  gap: 8px;
+}
+
+.af-filters__close {
+  margin-left: auto;
+}
+
+.af-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, .34);
+  border-radius: 20px;
+  background: rgba(15, 28, 49, .55);
+  color: var(--af-white);
+  font: 400 1rem/1 var(--af-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+
+.af-chip .af-cat {
+  gap: 0;
+  margin-right: 9px;
+}
+
+.af-chip:hover {
+  border-color: var(--af-white);
+}
+
+.af-chip[aria-pressed="true"] {
+  background: var(--af-amber);
+  border-color: var(--af-amber);
+  color: var(--af-navy);
+  font-weight: 600;
+}
+
+.af-chip[aria-pressed="true"] .af-cat::before {
+  box-shadow: 0 0 0 1.5px var(--af-navy);
+}
+
+/* The days are one control with three parts. */
+.af-filters__group--days {
+  gap: 0;
+}
+
+.af-filters__group--days .af-chip {
+  border-radius: 0;
+}
+
+.af-filters__group--days .af-chip + .af-chip {
+  margin-left: -1px;
+}
+
+.af-filters__group--days .af-chip:first-child {
+  border-radius: 20px 0 0 20px;
+}
+
+.af-filters__group--days .af-chip:last-child {
+  border-radius: 0 20px 20px 0;
+}
+
+.af-filters__count {
+  margin-top: 4px !important;
+  color: var(--af-soft);
+}
+
+/* A day: heading, the sky from morning to past midnight, events */
+
+.af-day {
+  padding-top: 44px;
+}
+
+.af-day__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 24px;
+}
+
+.af-day__title {
+  font: 700 1.75rem/1.25 var(--af-display);
+  color: var(--af-amber);
+}
+
+.af-day__title span {
+  margin-left: 12px;
+  color: var(--af-white);
+  font: 600 1.25rem/1.25 var(--af-text);
+}
+
+.af-day__facts {
+  color: var(--af-soft);
+}
+
+.af-strip {
+  margin-top: 14px;
+}
+
+.af-strip__sky {
+  display: block;
+  width: 100%;
+  height: 30px;
+  border-radius: 6px;
+}
+
+.af-strip__bars {
+  position: relative;
+  height: 25px;
+}
+
+.af-strip__bar {
+  position: absolute;
+  top: calc(7px + 10px * var(--lane));
+  display: flex;
+  flex-direction: column; /* an event of two kinds has both colours all along */
+  height: 8px;
+  margin-left: 1px;
+  overflow: hidden;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .6);
+  transition: opacity .2s;
+}
+
+.af-strip__bar i {
+  flex: 1;
+  background: var(--af-cat);
+}
+
+.af-strip__bar.is-on {
+  box-shadow: 0 0 0 2.5px var(--af-white);
+}
+
+.af-strip__bar.is-off {
+  opacity: .16;
+}
+
+.af-strip__hours {
+  position: relative;
+  height: 20px;
+  color: var(--af-soft);
+  font-size: .875rem;
+  line-height: 20px;
+}
+
+.af-strip__hours span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.af-strip__hours span:first-child {
+  transform: none;
+}
+
+.af-day__list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px !important;
+}
+
+/* An event */
+
+.af-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 154px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 14px 24px;
+  min-height: 148px;
+  padding: 22px 26px 24px;
+  overflow: hidden;
+  isolation: isolate; /* so that the picture (z-index -2) stays inside the card, behind the text */
+  background: rgba(24, 42, 68, .86);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 10px;
+  scroll-margin-top: 90px;
+  transition: border-color .15s;
+}
+
+.af-js .af-row:hover {
+  border-color: rgba(255, 255, 255, .5);
+}
+
+/* The sky at the moment the event starts, in its own column on the right. */
+.af-js .af-row {
+  grid-template-columns: 154px 1fr 354px;
+}
+
+.af-row__sky {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  width: 384px;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50%) 20%;
+  --fade: transparent, rgba(0, 0, 0, .12) 5%, rgba(0, 0, 0, .5) 13%, rgba(0, 0, 0, .88) 21%, #000 27%;
+  -webkit-mask-image: linear-gradient(90deg, var(--fade));
+  mask-image: linear-gradient(90deg, var(--fade));
+  animation: af-open .5s ease-out;
+}
+
+.af-row__time b {
+  display: block;
+  font: 700 1.625rem/1.2 var(--af-display);
+  white-space: nowrap;
+}
+
+.af-row__time small {
+  font-size: .56em;
+  font-weight: 500;
+}
+
+.af-row__time span {
+  color: var(--af-soft);
+}
+
+.af-row__body {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  max-width: 600px;
+}
+
+.af-row__title {
+  font: 700 1.25rem/1.3 var(--af-display);
+  text-wrap: balance;
+}
+
+.af-row__title a {
+  scroll-margin-top: 150px; /* keyboard focus never ends up under the filters */
+  text-decoration: none;
+}
+
+/* The whole card is clickable, but it is still one ordinary link. */
+.af-js .af-row__title a::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: 10px;
+}
+
+.af-js .af-row:hover .af-row__title a {
+  text-decoration: underline;
+  text-decoration-color: var(--af-amber);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .25em;
+}
+
+.af-row__title a:focus-visible {
+  outline: none;
+}
+
+.af-row__title a:focus-visible::after {
+  outline: 3px solid var(--af-amber);
+  outline-offset: -4px;
+}
+
+.af-row__cats {
+  margin-top: 4px !important;
+}
+
+.af-row__text {
+  margin-top: 8px !important;
+}
+
+.af-row__facts {
+  margin-top: 8px !important;
+}
+
+.af-row__facts div {
+  display: grid;
+  grid-template-columns: 4em 1fr;
+}
+
+.af-row__facts dt {
+  color: var(--af-soft);
+}
+
+.af-row__action {
+  grid-row: 2;
+  grid-column: 1;
+  align-self: end;
+  color: var(--af-soft);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Above the link that covers the whole card. */
+.af-row__action .af-button {
+  position: relative;
+  z-index: 3;
+}
+
+.af-row__action:empty {
+  display: none;
+}
+
+.af-empty {
+  padding: 72px 0;
+  text-align: center;
+  font-size: 1.125rem;
+}
+
+.af-empty .af-button {
+  margin-top: 18px;
+}
+
+.af-schedule__foot {
+  padding-top: 36px !important;
+}
+
+/* ==========================================================================
+   Smaller screens
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  /* Days and Close in the first line, categories in a second one that slides sideways. */
+  .af-filters {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .af-filters__group--kinds {
+    order: 1;
+    flex: 0 0 calc(100% + 28px);
+    margin: 0 -14px;
+    padding: 2px 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .af-filters__group--kinds::-webkit-scrollbar {
+    display: none;
+  }
+
+  .af-js .af-row {
+    grid-template-columns: 136px 1fr 200px;
+    gap: 14px 18px;
+    padding: 20px 22px 22px;
+  }
+
+  .af-row__sky {
+    width: 226px;
+  }
+
+
+  .af-card[data-lanes="2"] {
+    max-width: calc(50% - 10px);
+    margin-left: calc(-50% + 0px);
+  }
+
+  .af-card[data-lanes="2"][data-lane="1"] {
+    margin-left: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .af-bar {
+    gap: 6px;
+    height: 58px;
+    padding: 0 10px 0 12px;
+  }
+
+  .af-bar__home span {
+    display: none;
+  }
+
+  .af-bar__home img {
+    width: 36px;
+    height: 35px;
+  }
+
+  .af-bar__days {
+    gap: 0;
+  }
+
+  .af-bar__days a {
+    padding: 0 9px;
+  }
+
+  .af-bar__days a::after {
+    left: 9px;
+    right: 9px;
+  }
+
+  .af-bar .af-button {
+    min-height: 40px;
+    padding: 0 13px;
+  }
+
+  .af-js .af-bar::before {
+    bottom: 0; /* the clock sits right under the bar, so the bar's shade must not reach it */
+  }
+
+  .af-ui {
+    --time: min(18.6vw, 13vh);
+    --dock-scale: .52;
+    --dock-top: 68px;
+    --below: 3.875rem;
+  }
+
+  .af-clock {
+    --mid: calc(var(--ui-h) * .4);
+  }
+
+  .af-clock__below {
+    margin-top: 8px;
+  }
+
+  .af-clock__sky {
+    margin-top: 0 !important;
+  }
+
+  .af-hero,
+  .af-end {
+    padding: 168px 20px 84px;
+  }
+
+  .af-hero::before,
+  .af-end::before {
+    inset: 34% -14% 12%;
+  }
+
+  .af-end {
+    padding-right: 44px; /* clear of the time rail */
+    padding-left: 44px;
+  }
+
+  .af-hero__title {
+    font-size: min(11.2vw, 12vh);
+  }
+
+  .af-hero__year {
+    display: block;
+    font-size: 1.2em;
+    letter-spacing: .12em;
+  }
+
+  .af-hero__count {
+    display: grid;
+    grid-template-columns: repeat(4, 4.5rem); /* fixed, so "1 second" does not shift the rest */
+    gap: 4px 8px;
+    margin-top: 30px !important;
+  }
+
+  .af-count {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .af-count b {
+    min-width: 2em;
+    text-align: center;
+  }
+
+  .af-count small {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .af-hero__until {
+    grid-column: 1 / -1;
+  }
+
+  .af-cards {
+    left: 12px;
+    right: 38px;
+    bottom: 10px;
+  }
+
+  /* One column. Overlapping events stack, and only the current group takes up space. */
+  .af-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+
+  .af-card:not(.is-near) {
+    display: none;
+  }
+
+  /* No room for both beside the time rail. */
+  .af-clock__live:not([hidden]) + span {
+    display: none;
+  }
+
+  .af-card,
+  .af-card[data-lanes="2"],
+  .af-card[data-lanes="2"][data-lane="1"] {
+    position: relative;
+    left: 0;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .af-card[data-lanes="2"][data-lane="1"] {
+    grid-row: 2;
+    margin-top: 10px;
+  }
+
+  .af-card__body {
+    padding: 14px 16px 16px;
+  }
+
+  .af-card__title {
+    margin-top: 6px !important;
+    font-size: 1.1875rem;
+  }
+
+  .af-card__text {
+    margin-top: 6px !important;
+  }
+
+  .af-card__facts {
+    margin-top: 10px !important;
+    padding-top: 8px !important;
+  }
+
+  .af-card__register {
+    margin-top: 12px;
+  }
+
+  .af-card[data-lanes="2"] .af-card__body {
+    padding: 10px 14px 12px;
+    line-height: 1.36;
+  }
+
+  .af-card[data-lanes="2"] .af-card__title {
+    margin-top: 2px !important;
+    font-size: 1.0625rem;
+  }
+
+  .af-card[data-lanes="2"] .af-card__text {
+    margin-top: 4px !important;
+  }
+
+  .af-card[data-lanes="2"] .af-card__facts {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+  }
+
+  .af-card[data-lanes="2"] .af-card__register {
+    min-height: 40px;
+    margin-top: 8px;
+  }
+
+  .af-card--poster,
+  .af-card--poster[data-lanes="2"] {
+    grid-template-columns: 1fr;
+  }
+
+  .af-card--poster .af-card__poster {
+    height: 22vh;
+  }
+
+  .af-card--poster[data-lanes="2"] .af-card__poster {
+    display: none;
+  }
+
+  .af-rail {
+    top: 84px;
+    bottom: 64px;
+    right: 6px;
+  }
+
+  .af-rail__day {
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    font-size: .625rem;
+    line-height: 18px;
+  }
+
+  .af-rail__dot::before {
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+  }
+
+  .af-rail__item[data-lane="1"] {
+    margin-left: -11px;
+  }
+
+  .af-rail__now {
+    width: 22px;
+    margin-left: -11px;
+  }
+
+  .af-rail__tip {
+    max-width: 70vw;
+    white-space: normal;
+    width: max-content;
+  }
+
+  .af-schedule__inner {
+    padding: 28px 14px 64px;
+  }
+
+  .af-schedule__head {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .af-schedule__sub {
+    font-size: 1rem;
+  }
+
+  .af-day {
+    padding-top: 32px;
+  }
+
+  .af-day__title span {
+    font-size: 1.125rem;
+  }
+
+  .af-row,
+  .af-js .af-row {
+    display: block;
+    min-height: 0;
+    padding: 14px 16px 18px;
+  }
+
+  /* The sky fills the top of the card, behind the time. */
+  .af-row__sky {
+    width: 100%;
+    height: 166px;
+    object-position: var(--focus, 50%) 0;
+    -webkit-mask-image: linear-gradient(#000 74%, transparent);
+    mask-image: linear-gradient(#000 74%, transparent);
+  }
+
+  .af-js .af-row::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 110px;
+    background: linear-gradient(90deg, rgba(10, 19, 34, .66), rgba(10, 19, 34, .46) 20%, rgba(10, 19, 34, 0) 35%);
+    -webkit-mask-image: linear-gradient(#000 50%, transparent);
+    mask-image: linear-gradient(#000 50%, transparent);
+  }
+
+  .af-row__time {
+    min-height: 118px;
+    text-shadow: 0 0 10px rgba(10, 19, 34, .85), 0 1px 2px rgba(10, 19, 34, .6);
+  }
+
+  .af-row__time span {
+    color: var(--af-white);
+  }
+
+  .af-row__title {
+    font-size: 1.1875rem;
+  }
+
+  .af-html:not(.af-js) .af-row__time {
+    min-height: 0;
+    margin-bottom: 8px !important;
+  }
+
+  .af-row__action:not(:empty) {
+    margin-top: 12px !important;
+  }
+}
+
+/* Short screens: small phones, and phones held sideways. */
+/* Between phones and tablets the full width would crop the sky too much, so it keeps to the right. */
+@media (min-width: 480px) and (max-width: 760px) {
+  .af-row__sky {
+    width: 380px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(#000 74%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(#000 74%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .af-js .af-row::before {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .af-filters__group--days .af-chip {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 780px) {
+  .af-ui {
+    --dock-scale: .46;
+    --dock-top: 62px;
+    --below: 3.625rem;
+  }
+
+  .af-card[data-lanes="2"] .af-card__cats {
+    display: none;
+  }
+
+  .af-card[data-lanes="2"] .af-card__text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .af-hero,
+  .af-end {
+    padding-top: 150px;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 640px) {
+  .af-bar {
+    height: 56px;
+  }
+
+  .af-ui {
+    --dock-top: 58px;
+    --dock-scale: .34;
+    --below: 4.625rem;
+  }
+
+  .af-cards {
+    bottom: 10px;
+  }
+
+  .af-card__body {
+    padding: 14px 20px 16px;
+  }
+
+  .af-hero,
+  .af-end {
+    padding: 130px 24px 60px;
+    gap: 6px;
+  }
+
+  .af-hero__count {
+    margin-top: 14px !important;
+  }
+
+  .af-hero__hint {
+    bottom: 8px;
+  }
+
+  .af-hero__hint span::after {
+    display: none;
+  }
+
+  .af-rail {
+    top: 76px;
+    bottom: 24px;
+  }
+}
+
+/* A phone held sideways: just enough room for one line under the clock and a flat card. */
+@media (min-width: 640px) and (max-height: 480px) {
+  .af-ui {
+    --dock-scale: .44;
+    --dock-top: 54px;
+    --below: 2.25rem;
+  }
+
+  .af-js .af-bar::before {
+    bottom: 0;
+  }
+
+  .af-hero,
+  .af-end {
+    gap: 4px;
+    padding: 104px 24px 36px;
+  }
+
+  .af-hero__title {
+    font-size: min(6.9vw, 14vh);
+  }
+
+  .af-hero__year {
+    display: inline;
+    font-size: 1em;
+    letter-spacing: inherit;
+  }
+
+  .af-hero__dates {
+    margin-top: 4px !important;
+  }
+
+  .af-hero__count {
+    margin-top: 8px !important;
+  }
+
+  .af-hero__hint {
+    bottom: 8px;
+  }
+
+  .af-hero__hint span::after {
+    display: none;
+  }
+
+  /* Overlapping events go side by side again: there is width to spare, but no height. */
+  .af-cards {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 10px;
+  }
+
+  .af-card[data-lanes="1"] {
+    grid-column: 1 / -1;
+  }
+
+  .af-card[data-lanes="2"][data-lane="1"] {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .af-clock__below {
+    margin-top: 6px;
+  }
+
+  /* The schedule's filters in a single line: there is little height to spare. */
+  .af-filters {
+    flex-wrap: nowrap;
+    padding: 6px 0;
+  }
+
+  .af-filters__group--kinds {
+    order: 0;
+    flex: 1 1 0;
+    margin: 0;
+    padding: 2px;
+  }
+
+  .af-clock__sky {
+    display: none;
+  }
+
+  .af-card__facts {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+  }
+
+  /* Two cards side by side: who and where in running text, without the line above. */
+  .af-card[data-lanes="2"] .af-card__facts {
+    margin-top: 2px !important;
+    padding-top: 0 !important;
+    border: 0;
+    font-size: .9375rem;
+  }
+
+  .af-card[data-lanes="2"] .af-card__facts div,
+  .af-card[data-lanes="2"] .af-card__facts dt,
+  .af-card[data-lanes="2"] .af-card__facts dd {
+    display: inline;
+  }
+
+  .af-card__body {
+    padding: 10px 16px 12px;
+    line-height: 1.35;
+  }
+
+  .af-card .af-card__title,
+  .af-card[data-lanes="2"] .af-card__title {
+    margin-top: 2px !important;
+    font-size: 1.0625rem;
+  }
+
+  .af-card__text {
+    margin-top: 4px !important;
+  }
+
+  .af-card[data-lanes="2"] .af-card__text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .af-card__register {
+    min-height: 40px;
+    margin-top: 8px;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .af-js .af-stage::after,
+  .af-js .af-schedule,
+  .af-row__sky,
+  .af-hero__hint span::after {
+    animation: none;
+  }
+
+  .af-bar__days a::after,
+  .af-rail__dot::before,
+  .af-rail__tip,
+  .af-button,
+  .af-chip,
+  .af-row,
+  .af-filters::before,
+  .af-strip__bar {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Printing: the plain schedule, whatever was on screen
+   ========================================================================== */
+
+@media print {
+  .af-html,
+  .af-page,
+  .af-js .af-schedule {
+    background: none;
+    color: #000;
+    color-scheme: light;
+  }
+
+  .af-page .af-bar,
+  .af-page .af-skip,
+  .af-page .af-track,
+  .af-page .af-filters,
+  .af-page .af-filters__count,
+  .af-page .af-schedule__pdf,
+  .af-page .af-schedule__sub span,
+  .af-page .af-empty,
+  .af-page .af-strip,
+  .af-page .af-row__sky,
+  .af-page .af-row__action,
+  .af-page .af-row::before {
+    display: none !important;
+  }
+
+  .af-page .af-schedule,
+  .af-page .af-schedule .af-day,
+  .af-page .af-schedule .af-row {
+    display: block !important;
+    position: static;
+    overflow: visible;
+    animation: none;
+  }
+
+  .af-page .af-schedule .af-row {
+    display: grid !important;
+    min-height: 0;
+    padding: 10px 0;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #999;
+    border-radius: 0;
+    break-inside: avoid;
+  }
+
+  .af-schedule__inner {
+    padding: 0;
+  }
+
+  .af-schedule *,
+  .af-row__time {
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+
+  .af-day__head {
+    break-after: avoid;
+  }
+
+  .af-cat::before {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Home page banner (_includes/astrofest-banner.html) and its warp jump: a photo of the Milky Way
+   that fills the screen and moves (banner.js). Without JavaScript it is a still photo with a link.
+   Several rules below only undo what Bootstrap and screen.css do.
+   ========================================================================== */
+
+.af-banner {
+  --af-banner-navy: #1B2F4A;
+  --af-banner-amber: #EDB268;
+
+  position: relative;
+  box-sizing: border-box;
+  /* Full width, the same way .home-header-container does it. */
+  width: 100vw;
+  left: 50%;
+  margin: -50px 0 0 -50vw; /* the site keeps 50px free at the top, which the photo takes back */
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background: #060A14;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.af-banner *,
+.af-banner *::before,
+.af-banner *::after {
+  box-sizing: border-box;
+}
+
+/* 100vw includes the scrollbar on Windows, which would let the page scroll
+   sideways by a few pixels. Clip that while the banner is on the page. */
+.site-content:has(.af-banner) {
+  overflow-x: clip;
+}
+
+/* The site's menu bar is see-through while the photo is behind it. */
+.mediumnavigation {
+  transition: top .2s ease-in-out;
+}
+
+body:has(.af-banner.is-under-menu) .mediumnavigation {
+  --nav-bg: linear-gradient(rgba(6, 10, 20, .82), rgba(6, 10, 20, .5) 55%, rgba(6, 10, 20, 0));
+  box-shadow: none;
+}
+
+body:has(.af-banner.is-under-menu) .mediumnavigation .nav-item:not(.active) .nav-link {
+  color: #FFFFFF;
+}
+
+body:has(.af-banner.is-under-menu) .navbar-toggler[aria-expanded="false"] .navbar-toggler-icon,
+body:has(.af-banner.is-under-menu) .navbar-toggler-icon::before,
+body:has(.af-banner.is-under-menu) .navbar-toggler-icon::after {
+  background-color: #FFFFFF;
+}
+
+/* The photo, in two layers that are a little larger than the screen, so there is room to move. */
+
+.af-banner-scene {
+  position: absolute;
+  inset: 0;
+  animation: af-banner-arrive 1.8s cubic-bezier(.16, .8, .3, 1) both;
+}
+
+@keyframes af-banner-arrive {
+  from { opacity: 0; transform: scale(1.09); }
+}
+
+.af-banner-layer {
+  position: absolute;
+  inset: -7%;
+}
+
+.is-running .af-banner-layer,
+.is-running .af-banner-words {
+  will-change: transform;
+}
+
+.af-banner-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.af-banner-sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A faint glow behind the ridge and mist that drifts along it. */
+.af-banner-mist::before,
+.af-banner-mist::after {
+  content: "";
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  pointer-events: none;
+}
+
+.af-banner-mist::before {
+  bottom: 6%;
+  height: 34%;
+  background:
+    radial-gradient(38% 50% at 30% 62%, rgba(150, 172, 205, .2), rgba(150, 172, 205, 0)),
+    radial-gradient(30% 42% at 70% 55%, rgba(237, 178, 104, .16), rgba(237, 178, 104, 0));
+}
+
+.af-banner-mist::after {
+  bottom: 0;
+  height: 30%;
+  background:
+    radial-gradient(26% 40% at 24% 60%, rgba(140, 160, 196, .22), rgba(140, 160, 196, 0)),
+    radial-gradient(34% 46% at 62% 66%, rgba(140, 160, 196, .18), rgba(140, 160, 196, 0));
+}
+
+.is-running .af-banner-mist::before {
+  animation: af-banner-drift 46s ease-in-out infinite alternate;
+}
+
+.is-running .af-banner-mist::after {
+  animation: af-banner-drift 31s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes af-banner-drift {
+  from { transform: translate3d(-12%, 0, 0); }
+  to { transform: translate3d(12%, 0, 0); }
+}
+
+/* Darkens the photo behind the words, and melts its bottom into the page. */
+.af-banner-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(6, 10, 20, 0) 82%, rgba(6, 10, 20, .85)),
+    radial-gradient(58% 46% at 50% 47%, rgba(6, 10, 20, .52), rgba(6, 10, 20, .4) 45%, rgba(6, 10, 20, .12) 78%, rgba(6, 10, 20, 0));
+}
+
+/* The words. The outer rows are equally high, which puts the button exactly in the middle. */
+
+.af-banner-words {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  justify-items: center;
+  padding: 0 20px;
+  text-shadow: 0 0 14px rgba(6, 10, 20, .8), 0 1px 2px rgba(6, 10, 20, .6);
+}
+
+.af-banner-above {
+  align-self: end;
+  padding-bottom: clamp(26px, 5vh, 52px);
+  animation: af-banner-focus 1.3s .25s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+/* Like a telescope coming into focus. */
+@keyframes af-banner-focus {
+  from { opacity: 0; filter: blur(16px); transform: scale(1.08); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+.af-banner-title {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: min(7.4vw, 13vh, 7.5rem);
+  line-height: 1.08;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.af-banner-year {
+  color: var(--af-banner-amber);
+}
+
+.af-banner-dates {
+  margin-top: .7em;
+  font-size: clamp(1.125rem, .8rem + 1vw, 1.625rem);
+  font-weight: 600;
+}
+
+.af-banner-button,
+.af-banner-button:hover,
+.af-banner-button:focus {
+  color: var(--af-banner-navy);
+  text-decoration: none;
+  outline: none;
+}
+
+.af-banner-button {
+  position: static;
+  z-index: 0;
+  display: inline-block;
+  padding: 17px 44px 18px;
+  border-radius: 8px;
+  background: var(--af-banner-amber);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-shadow: none;
+  box-shadow: 0 0 44px rgba(237, 178, 104, .38);
+  transition: background-color .2s, box-shadow .35s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The whole photo is clickable. */
+.af-banner-button::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.is-near .af-banner-button,
+.af-banner-button:focus-visible {
+  background: #F8CE98;
+  box-shadow: 0 0 80px rgba(237, 178, 104, .7);
+}
+
+.af-banner-button:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 5px;
+}
+
+/* Rings that open out from the button, where the jump will start. */
+.af-banner-words::before,
+.af-banner-words::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(74vw, 78vh, 760px);
+  aspect-ratio: 1;
+  margin: calc(min(74vw, 78vh, 760px) / -2) 0 0 calc(min(74vw, 78vh, 760px) / -2);
+  border: 2px solid rgba(246, 206, 152, .85);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-running .af-banner-words::before,
+.is-running .af-banner-words::after {
+  animation: af-banner-ring 6s 1.6s cubic-bezier(.2, .55, .45, 1) infinite;
+}
+
+.is-running .af-banner-words::after {
+  animation-delay: 4.6s;
+}
+
+@keyframes af-banner-ring {
+  0% { transform: scale(.2); opacity: 0; }
+  12% { opacity: .9; }
+  80%, 100% { transform: none; opacity: 0; }
+}
+
+.af-banner-below {
+  padding-top: clamp(24px, 4.6vh, 46px);
+  animation: af-banner-rise 1s .7s ease-out both;
+}
+
+@keyframes af-banner-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.af-banner-countdown[hidden] {
+  display: none;
+}
+
+.af-banner-units {
+  display: flex;
+  justify-content: center;
+}
+
+.af-banner-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 6.2rem;
+}
+
+.af-banner-digits {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Orbitron's 1 is narrower than its other digits. One cell per digit keeps them still. */
+.af-banner-digit {
+  display: inline-block;
+  width: .86em;
+  text-align: center;
+}
+
+.af-banner-label {
+  margin-top: 4px;
+  font-size: 1rem;
+}
+
+.af-banner-until {
+  margin-top: 12px;
+  font-size: 1.0625rem;
+}
+
+/* The way down to the rest of the home page. */
+.af-banner-more,
+.af-banner-more:hover,
+.af-banner-more:focus {
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.af-banner-more {
+  position: absolute;
+  z-index: 2;
+  bottom: 14px;
+  left: 50%;
+  padding: 8px 18px 20px;
+  font-size: 1rem;
+  text-shadow: 0 0 12px rgba(6, 10, 20, .9);
+  transform: translateX(-50%);
+}
+
+.af-banner-more::after {
+  content: "";
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border: solid var(--af-banner-amber);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.is-running .af-banner-more::after {
+  animation: af-banner-nod 2.4s ease-in-out infinite;
+}
+
+@keyframes af-banner-nod {
+  0%, 100% { transform: translateY(-3px) rotate(45deg); }
+  50% { transform: translateY(3px) rotate(45deg); }
+}
+
+.af-banner-more:hover,
+.af-banner-more:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--af-banner-amber);
+  text-underline-offset: .3em;
+}
+
+.af-banner-more:focus-visible {
+  outline: 3px solid var(--af-banner-amber);
+  outline-offset: -2px;
+}
+
+/* Tall, narrow screens: the title takes two lines. */
+@media (max-aspect-ratio: 1/1) {
+  .af-banner-title > span {
+    display: block;
+  }
+
+  .af-banner-title {
+    font-size: min(11.6vw, 10vh);
+  }
+
+  .af-banner-year {
+    font-size: 1.2em;
+    letter-spacing: .1em;
+  }
+
+  .af-banner-unit {
+    width: min(21vw, 6.2rem);
+  }
+
+  .af-banner-digits {
+    font-size: min(8vw, 2.25rem);
+  }
+
+  .af-banner-scene::after {
+    background:
+      linear-gradient(rgba(6, 10, 20, 0) 82%, rgba(6, 10, 20, .85)),
+      radial-gradient(96% 40% at 50% 47%, rgba(6, 10, 20, .58), rgba(6, 10, 20, .46) 50%, rgba(6, 10, 20, .12) 82%, rgba(6, 10, 20, 0));
+  }
+}
+
+/* A phone held sideways. */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .af-banner {
+    min-height: 340px;
+  }
+
+  /* The title reaches up to the menu bar here, so the bar gets no shade of its own. */
+  body:has(.af-banner.is-under-menu) .mediumnavigation {
+    --nav-bg: transparent;
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  body:has(.af-banner.is-under-menu) .mediumnavigation .navbar-brand img {
+    max-height: 48px;
+  }
+
+  .af-banner-above {
+    padding-bottom: 12px;
+  }
+
+  .af-banner-title {
+    font-size: min(6vw, 13vh);
+  }
+
+  .af-banner-dates {
+    margin-top: 4px;
+  }
+
+  .af-banner-button {
+    padding: 11px 32px 12px;
+    font-size: 1.125rem;
+  }
+
+  .af-banner-below {
+    padding-top: 12px;
+  }
+
+  .af-banner-digits {
+    font-size: 1.375rem;
+  }
+
+  .af-banner-label {
+    margin-top: 0;
+  }
+
+  .af-banner-until {
+    display: none;
+  }
+
+  .af-banner-more {
+    bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-banner-scene,
+  .af-banner-above,
+  .af-banner-below {
+    animation: none;
+  }
+}
+
+/* The warp jump: a canvas over the whole window, nav bar and mobile menu (z-index 10000) included. */
+.af-warp {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10100;
+  width: 100%;
+  height: 100%;
+}
