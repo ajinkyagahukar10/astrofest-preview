@@ -37,6 +37,9 @@
   const clamp01 = (x) => Math.min(1, Math.max(0, x));
   const smooth = (x) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
 
+  // The scripts took so long that the page already turned into the plain schedule. Leave it like that.
+  if (!root.classList.contains('af-js')) return;
+
   let started = false;
   try {
     start();
@@ -808,6 +811,7 @@
     });
 
     layout();
+    root.classList.add('af-ready'); // the stylesheet shows the page from here on
 
     // On reload and Back, the browser restores the scroll position itself. Take it over without animating.
     const navigation = performance.getEntriesByType('navigation')[0];
@@ -825,7 +829,6 @@
       wake();
     });
 
-    root.classList.add('af-ready');
     wake();
   }
 })();

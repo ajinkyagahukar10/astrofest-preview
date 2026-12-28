@@ -562,10 +562,14 @@
       window.location.assign(link.href);
     }
 
-    function reset() {
+    function stop() {
       cancelAnimationFrame(frame);
       clearTimeout(failsafe);
       clearTimeout(giveUp);
+    }
+
+    function reset() {
+      stop();
       if (canvas) canvas.remove();
       canvas = null;
       running = false;
@@ -612,7 +616,7 @@
       }
     }
 
-    return { start: start, reset: reset };
+    return { start: start, stop: stop, reset: reset };
   }
 
   /* ---------- Start ---------- */
@@ -632,10 +636,12 @@
       warp.start();
     });
 
-    // The Back button may bring this page back exactly as it was left, so leave it clean...
-    window.addEventListener("pagehide", function () { warp.reset(); });
-    // ...and clean up again on return. Only then: pageshow also fires when the page first finishes
-    // loading, and by that time someone may already have clicked.
+    // While leaving, keep the dark screen up: the browser goes on showing this page until the next one
+    // has something to show, so cleaning up here would make the photo flash.
+    window.addEventListener("pagehide", function () { warp.stop(); });
+    // The Back button may bring this page back exactly as it was left, so clean up on return. Only
+    // then: pageshow also fires when the page first finishes loading, and by that time someone may
+    // already have clicked.
     window.addEventListener("pageshow", function (event) {
       if (!event.persisted) return;
       warp.reset();

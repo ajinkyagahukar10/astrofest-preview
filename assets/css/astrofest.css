@@ -294,15 +294,33 @@
   background: var(--af-night);
 }
 
-/* The page fades in from the colour the home page warp ends on. */
+/* Until main.js is ready the page has the colour the home page warp ends on. On a slow connection
+   it says so after a moment. */
 .af-js .af-stage::after {
-  content: "";
+  content: "Loading the sky";
   position: absolute;
   inset: 0;
+  display: grid;
+  place-items: center;
   background: var(--af-night);
+  color: transparent;
   pointer-events: none;
+  animation: af-late .4s 1.5s forwards;
+}
+
+.af-js:not(.af-ready) .af-schedule {
+  visibility: hidden;
+}
+
+/* Then it fades in. */
+.af-ready .af-stage::after {
+  content: "";
   opacity: 0;
   animation: af-arrive .7s ease-out;
+}
+
+@keyframes af-late {
+  to { color: var(--af-soft); }
 }
 
 @keyframes af-arrive {
@@ -1816,7 +1834,7 @@
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .af-js .af-stage::after,
+  .af-ready .af-stage::after,
   .af-js .af-schedule,
   .af-row__sky,
   .af-hero__hint span::after {

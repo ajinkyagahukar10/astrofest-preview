@@ -21,15 +21,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Orbitron:wght@500;700;900&display=swap">
 
-<link rel="stylesheet" href="assets/css/astrofest.css">
+<link rel="stylesheet" href="assets/css/astrofest.css?v=1798465395">
 
 
-<script>document.documentElement.classList.add('af-js');</script>
+<script>
+  (function (root) {
+    function plainIfNotReady() {
+      if (!root.classList.contains('af-ready')) root.classList.remove('af-js');
+    }
+    root.classList.add('af-js');
+    window.addEventListener('load', plainIfNotReady);
+    setTimeout(plainIfNotReady, 10000);
+  })(document.documentElement);
+</script>
 </head>
 
 <body class="af-page"
       data-af-base="./"
-      data-af-sky="assets/data/astrofest-sky.json">
+      data-af-sky="assets/data/astrofest-sky.json?v=1798465395">
 
 <a class="af-skip" href="#schedule" data-af-open>Skip to the full schedule</a>
 
@@ -377,10 +386,10 @@
 
 <script id="af-data" type="application/json">{"settings":{"banner_enabled":true,"schedule_pdf":"","opening":"2027-01-15T14:00:00+05:30","timeline_start":"2027-01-15T05:45:00+05:30","timeline_end":"2027-01-17T23:30:00+05:30"},"events":[{"id":"opening-ceremony","title":"Opening Ceremony","categories":["other"],"start":"2027-01-15T14:00:00+05:30","end":"2027-01-15T15:00:00+05:30","description":"Welcome address.","eligibility":"","venue":"","poster":"","register":false,"register_url":""},{"id":"general-quiz","title":"General Quiz Competition","categories":["competition"],"start":"2027-01-15T15:00:00+05:30","end":"2027-01-15T17:00:00+05:30","description":"An astronomy and space quiz in two rounds.","eligibility":"","venue":"","poster":"","register":true,"register_url":""},{"id":"cosmino","title":"Cosmino Event","categories":["observation"],"start":"2027-01-15T18:00:00+05:30","end":"2027-01-15T20:00:00+05:30","description":"A live demo of Cosmino, a platform that lets anyone watch the sky online through high-quality telescopes.","eligibility":"Open to all, online and offline","venue":"","poster":"","register":true,"register_url":""},{"id":"telescope-teaching","title":"Telescope Teaching Session","categories":["observation"],"start":"2027-01-15T21:00:00+05:30","end":"2027-01-15T21:45:00+05:30","description":"A hands-on introduction to telescopes: parts, setup, alignment and handling.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"astro-exam-round-1","title":"Astro Exam (Deco): Round 1","categories":["competition","observation"],"start":"2027-01-15T21:00:00+05:30","end":"2027-01-15T23:30:00+05:30","description":"The shortlisted teams take on an observational task, using a telescope hands-on.","eligibility":"4 shortlisted teams of up to 3. Round 0 is online on Unstop and open to all.","venue":"","poster":"","register":true,"register_url":""},{"id":"public-observation","title":"Public Observation","categories":["observation"],"start":"2027-01-15T21:45:00+05:30","end":"2027-01-15T23:30:00+05:30","description":"Open sky viewing through telescopes for everyone attending.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"general-observation","title":"General Observation","categories":["observation"],"start":"2027-01-15T23:30:00+05:30","end":"2027-01-16T01:30:00+05:30","end_label":"onwards","description":"Free, relaxed stargazing and telescope viewing. Come and go as you please.","eligibility":"Open to all, offline (may change to IISc only)","venue":"","poster":"","register":false,"register_url":""},{"id":"talk-1","title":"Talk 1: Prof. Kartick Sarkar","categories":["talk"],"start":"2027-01-16T10:00:00+05:30","end":"2027-01-16T11:30:00+05:30","description":"An invited talk on a frontier topic in astrophysics, followed by Q&A. Title to be announced.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"treasure-hunt","title":"Treasure Hunt","categories":["competition"],"start":"2027-01-16T11:30:00+05:30","end":"2027-01-16T13:00:00+05:30","description":"A campus-wide team hunt through astronomy-themed clues, puzzles and riddles to the final prize.","eligibility":"IISc students and staff only","venue":"","poster":"","register":true,"register_url":""},{"id":"talk-2","title":"Talk 2: Prof. P. Ajith","categories":["talk"],"start":"2027-01-16T14:00:00+05:30","end":"2027-01-16T15:30:00+05:30","description":"An invited talk followed by Q&A. Title to be announced.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"solar-observation","title":"Solar Observation and Astrophotography Exhibition","categories":["observation"],"start":"2027-01-16T15:30:00+05:30","end":"2027-01-16T17:00:00+05:30","description":"Safe, filtered telescope viewing of the Sun, with sunspots, solar features and fun activities.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"image-processing","title":"Image Processing Contest: submissions close","categories":["competition"],"start":"2027-01-16T17:00:00+05:30","end":"2027-01-16T17:30:00+05:30","end_label":"deadline","description":"Deadline for processed images. The data is released at the end of the opening ceremony on Day 1.","eligibility":"Open to all, online","venue":"","poster":"","register":true,"register_url":""},{"id":"astro-exam-rounds-2-3","title":"Astro Exam (Deco): Rounds 2 and 3","categories":["competition"],"start":"2027-01-16T17:30:00+05:30","end":"2027-01-16T21:00:00+05:30","description":"Round 2 is a coding task: astronomical data analysis with minimal AI tools. Round 3 is a rapid-fire contest between the finalists.","eligibility":"4 shortlisted teams of up to 3","venue":"","poster":"","register":false,"register_url":""},{"id":"messier-marathon","title":"Messier Marathon","categories":["competition","observation"],"start":"2027-01-16T21:00:00+05:30","end":"2027-01-16T23:59:00+05:30","end_label":"onwards","description":"Teams hunt down as many Messier objects as they can. Each participant gets 20 minutes to align the telescope and find their targets.","eligibility":"About 60 participants, in teams of up to 3","venue":"","poster":"","register":true,"register_url":""},{"id":"talk-3","title":"Talk 3: Prof. Satyaprakash","categories":["talk"],"start":"2027-01-17T10:00:00+05:30","end":"2027-01-17T13:00:00+05:30","description":"An invited talk followed by Q&A. Title to be announced.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"talk-4","title":"Talk 4: Prof. Dibyendu Nandi","categories":["talk"],"start":"2027-01-17T14:00:00+05:30","end":"2027-01-17T15:30:00+05:30","description":"An invited talk followed by Q&A. Title to be announced.","eligibility":"Open to all, offline","venue":"","poster":"","register":true,"register_url":""},{"id":"closing-ceremony","title":"Closing Ceremony and Prize Distribution","categories":["other"],"start":"2027-01-17T15:30:00+05:30","end":"2027-01-17T17:00:00+05:30","description":"Results and prizes for the General Quiz, Astro Exam, Treasure Hunt and Messier Marathon, followed by closing remarks.","eligibility":"","venue":"","poster":"","register":false,"register_url":""},{"id":"game-night","title":"Game Night and Movie Screening","categories":["other"],"start":"2027-01-17T20:00:00+05:30","end":"2027-01-17T23:00:00+05:30","end_label":"onwards","description":"A relaxed final evening of board, card and online games, followed by a movie.","eligibility":"Open to IISc, offline","venue":"","poster":"","register":true,"register_url":""}]}</script>
 <script defer src="assets/js/vendor/astronomy.browser.min.js"></script>
-<script defer src="assets/js/astrofest/sky.js"></script>
-<script defer src="assets/js/astrofest/timeline.js"></script>
-<script defer src="assets/js/astrofest/schedule.js"></script>
-<script defer src="assets/js/astrofest/main.js"
+<script defer src="assets/js/astrofest/sky.js?v=1798465395"></script>
+<script defer src="assets/js/astrofest/timeline.js?v=1798465395"></script>
+<script defer src="assets/js/astrofest/schedule.js?v=1798465395"></script>
+<script defer src="assets/js/astrofest/main.js?v=1798465395"
         onerror="document.documentElement.classList.remove('af-js')"></script>
 </body>
 </html>
